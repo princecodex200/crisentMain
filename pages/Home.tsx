@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code, Cpu, Globe, Layout, Shield, Zap, Quote } from 'lucide-react';
+import { ArrowRight, Code, GraduationCap, Globe, Palette, Zap, Quote } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Home: React.FC = () => {
@@ -151,9 +151,9 @@ const Home: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
-                    { icon: <Layout size={32} />, title: 'Web Development', desc: 'Next-generation web platforms built with React, Next.js, and modern standards.' },
-                    { icon: <Cpu size={32} />, title: 'Cloud Architecture', desc: 'Scalable, secure, and cost-effective cloud infrastructure on AWS and Azure.' },
-                    { icon: <Shield size={32} />, title: 'Cybersecurity', desc: 'Enterprise-grade security audits and implementation to protect your data.' },
+                    { icon: <Code size={32} />, title: 'Web & App Development', desc: 'We create modern websites and mobile apps that don’t just look good, they work smoothly, load fast, and help your business grow online.' },
+                    { icon: <GraduationCap size={32} />, title: 'Tech Training & Mentorship', desc: 'We teach practical tech skills, from coding to product design, and guide you step-by-step so you can confidently build real projects.' },
+                    { icon: <Palette size={32} />, title: 'Brand Design', desc: 'We create logos, colors, and visual styles that make your business look professional, unique, and easy to remember.' },
                 ].map((service, index) => (
                     <motion.div 
                         key={index}

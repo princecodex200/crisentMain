@@ -43,9 +43,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col font-sans selection:bg-primary selection:text-white">
       {/* Navbar */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-white/5 py-4' : 'bg-transparent py-6'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-white/5 py-4' : 'bg-transparent py-6'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
@@ -75,9 +74,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location.pathname === link.path ? 'text-white' : 'text-gray-400'
-                }`}
+                className={`text-sm font-medium transition-colors hover:text-primary ${location.pathname === link.path ? 'text-white' : 'text-gray-400'
+                  }`}
               >
                 {link.label}
               </Link>
@@ -100,22 +98,22 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </>
             ) : (
               <div className="flex items-center gap-4">
-                 <Link to={isAdmin ? "/admin" : "/dashboard"} className="flex items-center gap-2 group">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center overflow-hidden border transition-colors ${isAdmin ? 'border-primary bg-primary/10' : 'border-white/10 bg-white/10 group-hover:border-primary'}`}>
-                        {user?.avatar ? (
-                            <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
-                        ) : (
-                            <User size={16} className="text-white" />
-                        )}
-                    </div>
-                 </Link>
-                 <button 
-                    onClick={handleLogout}
-                    className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5"
-                    title="Logout"
-                 >
-                    <LogOut size={18} />
-                 </button>
+                <Link to={isAdmin ? "/admin" : "/dashboard"} className="flex items-center gap-2 group">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center overflow-hidden border transition-colors ${isAdmin ? 'border-primary bg-primary/10' : 'border-white/10 bg-white/10 group-hover:border-primary'}`}>
+                    {user?.avatar ? (
+                      <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <User size={16} className="text-white" />
+                    )}
+                  </div>
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-white/5"
+                  title="Logout"
+                >
+                  <LogOut size={18} />
+                </button>
               </div>
             )}
           </div>
@@ -143,27 +141,27 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </Link>
             ))}
             <div className="h-px bg-white/10 my-2" />
-            
+
             {!isAuthenticated ? (
-                <>
-                    <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                        <button className="w-full bg-white/5 py-3 rounded-lg text-white font-medium mb-2">
-                            Log In
-                        </button>
-                    </Link>
-                    <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)}>
-                        <button className="w-full bg-primary py-3 rounded-lg text-white font-bold">
-                            Get Started
-                        </button>
-                    </Link>
-                </>
+              <>
+                <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>
+                  <button className="w-full bg-white/5 py-3 rounded-lg text-white font-medium mb-2">
+                    Log In
+                  </button>
+                </Link>
+                <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)}>
+                  <button className="w-full bg-primary py-3 rounded-lg text-white font-bold">
+                    Get Started
+                  </button>
+                </Link>
+              </>
             ) : (
-                <button 
-                    onClick={handleLogout}
-                    className="w-full bg-red-500/10 text-red-400 border border-red-500/20 py-3 rounded-lg font-bold flex items-center justify-center gap-2"
-                >
-                    <LogOut size={18} /> Logout
-                </button>
+              <button
+                onClick={handleLogout}
+                className="w-full bg-red-500/10 text-red-400 border border-red-500/20 py-3 rounded-lg font-bold flex items-center justify-center gap-2"
+              >
+                <LogOut size={18} /> Logout
+              </button>
             )}
           </div>
         )}
@@ -180,7 +178,20 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg">C</div>
+                <div className="flex items-center justify-center">
+                  <img
+                    src={logo}
+                    alt="Crisent Logo"
+                    className="
+    w-10 h-10
+    transition-all duration-300 ease-out
+    filter
+    drop-shadow-[0_0_12px_rgba(0,149,255,0.4)]
+    group-hover:drop-shadow-[0_0_28px_rgba(0,149,255,0.8)]
+    group-hover:scale-105
+  "
+                  />
+                </div>
                 <span className="font-display font-bold text-xl text-white">Crisent</span>
               </div>
               <p className="text-gray-400 max-w-sm mb-6">
@@ -198,14 +209,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 </a>
               </div>
             </div>
-            
+
             <div>
               <h4 className="font-display font-bold text-white mb-4">Services</h4>
               <ul className="space-y-3 text-sm text-gray-400">
                 <li className="hover:text-primary cursor-pointer transition-colors">Web Development</li>
                 <li className="hover:text-primary cursor-pointer transition-colors">Mobile Apps</li>
                 <li className="hover:text-primary cursor-pointer transition-colors">UI/UX Design</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Cloud Architecture</li>
+                <li className="hover:text-primary cursor-pointer transition-colors">Brand Design</li>
               </ul>
             </div>
 
@@ -219,7 +230,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </ul>
             </div>
           </div>
-          
+
           <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
             <p>© 2024 Crisent Inc. All rights reserved.</p>
             <div className="flex gap-6">
